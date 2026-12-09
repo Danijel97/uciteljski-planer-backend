@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import NastavniSat from "../models/NastavniSat.js";
 import Razred from "../models/Razred.js";
 import provjeriToken from "../middleware/auth.js";
+import Biljeska from "../models/Biljeska.js";
 
 const router = express.Router();
 
@@ -378,7 +379,17 @@ router.delete("/sati/:id", async (req, res) => {
         greska: "Nastavni sat nije pronaden",
       });
     }
+    // Provjera postoje li biljeske povezane s nastavnim satom
+    const brojBiljeski = await Biljeska.countDocuments({
+      nastavniSatId: sat._id,
+      korisnikId: req.korisnikId,
+    });
 
+    if (brojBiljeski > 0) {
+      return res.status(409).json({
+        greska: "Nastavni sat ima povezane biljeske i ne moze se obrisati",
+      });
+    }
     // Brisanje nastavnog sata
     await NastavniSat.deleteOne({
       _id: id,
