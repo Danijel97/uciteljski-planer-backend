@@ -7,6 +7,7 @@ import razrediRouter from "./routes/razredi.js";
 import uceniciRouter from "./routes/ucenici.js";
 import nastavniSatiRouter from "./routes/nastavniSati.js";
 import biljeskeRouter from "./routes/biljeske.js";
+import rasporedRouter from "./routes/raspored.js";
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.use("/api", razrediRouter);
 app.use("/api", uceniciRouter);
 app.use("/api", nastavniSatiRouter);
 app.use("/api", biljeskeRouter);
+app.use("/api", rasporedRouter);
 
 app.get("/", (req, res) => {
   res.json({ poruka: "Dobrodosli u API aplikacije Uciteljski planer" });
